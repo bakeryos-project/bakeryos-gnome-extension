@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <schemalist>
   <schema id="org.gnome.shell.extensions.bakeryos" path="/org/gnome/shell/extensions/bakeryos/">
+    <key name="power-dialog-keybinding" type="as">
+      <default>['&lt;Alt&gt;F4']</default>
+      <summary>Open BakeryOS Power Dialog</summary>
+      <description>Shortcut opened on the desktop. While an app window is focused, the same shortcut closes that window.</description>
+    </key>
   </schema>
 </schemalist>
