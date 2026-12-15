@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/bakeryos-project/bakeryos-gnome-extension/compare/v1.2.2...v1.3.0) (2026-12-15)
+
+
+### Features
+
+* add Alt+F4 key binding ([0d4a52f](https://github.com/bakeryos-project/bakeryos-gnome-extension/commit/0d4a52f931bcf9617d0d434d5c83d6efb4c0f10a))
+
 ## [1.2.2](https://github.com/bakeryos-project/bakeryos-gnome-extension/compare/v1.2.1...v1.2.2) (2026-11-18)
 
 
