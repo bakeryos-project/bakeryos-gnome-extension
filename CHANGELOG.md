@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/bakeryos-project/bakeryos-gnome-extension/compare/v1.3.0...v1.4.0) (2026-12-16)
+
+
+### Features
+
+* add run dialog shortcut ([c3473f0](https://github.com/bakeryos-project/bakeryos-gnome-extension/commit/c3473f01eb1a8ff4f11f94380d3b5f139c10d375))
+
 ## [1.3.0](https://github.com/bakeryos-project/bakeryos-gnome-extension/compare/v1.2.2...v1.3.0) (2026-12-15)
 
 
