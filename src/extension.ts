@@ -15,6 +15,11 @@ import {
   shouldOpenPowerDialog,
   type FocusKind,
 } from "./powerDialog.js";
+import {
+  RUN_DIALOG_COMMAND,
+  RUN_DIALOG_KEYBINDING_KEY,
+  shouldOpenRunDialog,
+} from "./runDialog.js";
 
 export default class BakeryOSExtension extends Extension {
   private _settings: any = null;
@@ -22,6 +27,7 @@ export default class BakeryOSExtension extends Extension {
   private _savedClose: string[] | null = null;
   private _settingsChangedId = 0;
   private _keybindingAdded = false;
+  private _runKeybindingAdded = false;
   private _theme: any = null;
   private _stylesheetFile: any = null;
   private _quickSettingsMenu: any = null;
@@ -54,6 +60,14 @@ export default class BakeryOSExtension extends Extension {
         this._onPowerDialogKey(window, event),
     );
     this._keybindingAdded = true;
+    Main.wm.addKeybinding(
+      RUN_DIALOG_KEYBINDING_KEY,
+      this._settings,
+      Meta.KeyBindingFlags.NONE,
+      Shell.ActionMode.NORMAL,
+      () => this._onRunDialogKey(),
+    );
+    this._runKeybindingAdded = true;
     this._settingsChangedId = this._settings.connect(
       "changed::" + POWER_DIALOG_KEYBINDING_KEY,
       () => this._applyCloseOverride(),
@@ -88,6 +102,10 @@ export default class BakeryOSExtension extends Extension {
       this._settings.disconnect(this._settingsChangedId);
     this._settingsChangedId = 0;
 
+    if (this._runKeybindingAdded) {
+      Main.wm.removeKeybinding(RUN_DIALOG_KEYBINDING_KEY);
+      this._runKeybindingAdded = false;
+    }
     if (this._keybindingAdded) {
       Main.wm.removeKeybinding(POWER_DIALOG_KEYBINDING_KEY);
       this._keybindingAdded = false;
@@ -235,8 +253,22 @@ export default class BakeryOSExtension extends Extension {
     return (Main as any).sessionMode?.isLocked ?? false;
   }
 
+  private _onRunDialogKey() {
+    const binaryFound =
+      GLib.find_program_in_path(RUN_DIALOG_COMMAND) !== null;
+    console.log(
+      "BakeryOS run dialog shortcut: binary=" + binaryFound,
+    );
+    if (shouldOpenRunDialog({ locked: this._isLocked(), binaryFound }))
+      this._launch(RUN_DIALOG_COMMAND);
+  }
+
   private _openPowerDialog(): boolean {
-    const binary = GLib.find_program_in_path(POWER_DIALOG_COMMAND);
+    return this._launch(POWER_DIALOG_COMMAND);
+  }
+
+  private _launch(command: string): boolean {
+    const binary = GLib.find_program_in_path(command);
     if (!binary) return false;
 
     try {
@@ -246,7 +278,7 @@ export default class BakeryOSExtension extends Extension {
       launcher.spawnv([binary]);
       return true;
     } catch (e) {
-      console.error("Failed to launch " + POWER_DIALOG_COMMAND + ": " + e);
+      console.error("Failed to launch " + command + ": " + e);
       return false;
     }
   }

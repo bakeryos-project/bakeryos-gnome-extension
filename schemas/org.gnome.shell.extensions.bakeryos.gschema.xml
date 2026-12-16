@@ -6,5 +6,10 @@
       <summary>Open BakeryOS Power Dialog</summary>
       <description>Shortcut opened on the desktop. While an app window is focused, the same shortcut closes that window.</description>
     </key>
+    <key name="run-dialog-keybinding" type="as">
+      <default>['&lt;Super&gt;r']</default>
+      <summary>Open BakeryOS Run Dialog</summary>
+      <description>Shortcut that opens the BakeryOS Run dialog when bakeryos-run-dialog is installed.</description>
+    </key>
   </schema>
 </schemalist>
